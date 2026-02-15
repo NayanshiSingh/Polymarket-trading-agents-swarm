@@ -2,8 +2,8 @@
   "version": 2,
   "createdAt": "2026-02-15T09:25:35.862Z",
   "wallet": {
-    "initialBalance": 1000,
-    "currentBalance": 650,
+    "initialBalance": 1500,
+    "currentBalance": 1100,
     "positions": [
       {
         "id": "pos_1771147894281_lprnpi",
@@ -116,13 +116,29 @@
         "status": "open",
         "pnl": 0,
         "pnlPercent": 0
+      },
+      {
+        "id": "pos_1771150617878_dj7jvo",
+        "marketId": "1311959",
+        "conditionId": "0xa606d31ce856f4b9c388465b44c2acd09ecde9fbd6a93e0c18fca759cc09ee8a",
+        "tokenId": "14131660659890666476692496448221937210083742500571931626005680534827100425296",
+        "question": "Will Club Atlético de Madrid win on 2026-02-14?",
+        "outcome": "Yes",
+        "entryPrice": 0.535,
+        "currentPrice": 0.535,
+        "amount": 50,
+        "shares": 93.45794392523364,
+        "openedAt": "2026-02-15T10:16:57.878Z",
+        "status": "open",
+        "pnl": 0,
+        "pnlPercent": 0
       }
     ],
     "closedPositions": [],
-    "totalDeposited": 1000,
+    "totalDeposited": 1500,
     "totalPnl": 0,
     "totalPnlPercent": 0,
-    "lastUpdated": "2026-02-15T10:11:36.237Z"
+    "lastUpdated": "2026-02-15T10:43:39.737Z"
   },
   "trades": [
     {
@@ -327,6 +343,35 @@
           "pnlPercent": 0
         }
       ]
+    },
+    {
+      "id": "pos_1771150617878_dj7jvo",
+      "marketId": "1311959",
+      "conditionId": "0xa606d31ce856f4b9c388465b44c2acd09ecde9fbd6a93e0c18fca759cc09ee8a",
+      "tokenId": "14131660659890666476692496448221937210083742500571931626005680534827100425296",
+      "question": "Will Club Atlético de Madrid win on 2026-02-14?",
+      "outcome": "Yes",
+      "entryPrice": 0.535,
+      "currentPrice": 0.535,
+      "amount": 50,
+      "shares": 93.45794392523364,
+      "openedAt": "2026-02-15T10:16:57.878Z",
+      "closedAt": null,
+      "status": "open",
+      "pnl": 0,
+      "pnlPercent": 0,
+      "llmScore": null,
+      "llmReasoning": "Manual investment via dashboard",
+      "dealScore": 0,
+      "confidence": "Manual",
+      "priceHistory": [
+        {
+          "timestamp": "2026-02-15T10:16:57.878Z",
+          "price": 0.535,
+          "pnl": 0,
+          "pnlPercent": 0
+        }
+      ]
     }
   ],
   "markets": [
@@ -336,16 +381,16 @@
       "question": "LoL: T1 vs BNK FEARX (BO5) - LCK Cup Playoffs",
       "slug": "lol-t1-fox1-2026-02-15",
       "endDate": "2026-02-15T14:00:00Z",
-      "outcomePrices": "[\"0.67\", \"0.33\"]",
-      "volume": "1280592.823083",
+      "outcomePrices": "[\"0.525\", \"0.475\"]",
+      "volume": "1508631.948745",
       "volume24hr": 754314.8117970005,
-      "liquidityNum": 114814.7016,
+      "liquidityNum": 166673.2454,
       "clobTokenIds": "[\"67863815669645813373153115584648424682952604114985030426815748526767465018650\", \"113068400660007819937918384362883502405030547537560335210455836720585493224781\"]",
       "source": "market-scan",
       "isInformationDriven": true,
-      "informationNote": "The research indicates T1 has been performing well with strong drafting and team coordination, and they already defeated FEARX in the group stage. However, the victory was not 'clinical,' suggesting FEARX remains competitive. The current market price of 67¢ for T1 reflects this uncertainty.",
+      "informationNote": "League of Legends match outcome can be predicted by team performance, player stats, and recent form",
       "firstSeenAt": "2026-02-15T09:30:40.302Z",
-      "lastUpdatedAt": "2026-02-15T09:30:40.302Z",
+      "lastUpdatedAt": "2026-02-15T10:44:38.344Z",
       "orderBook": null,
       "researchResult": {
         "query": "LoL: T1 vs BNK FEARX (BO5) - LCK Cup Playoffs latest news 2026",
@@ -356,18 +401,18 @@
             "snippet": "T1's drafting has been impeccable, and the way the whole squad plays around the bot lane has worked so well in this event. However, while the team already beaten FEARX earlier in the Group Battle stage, it was not clinical at all. So, despite being a top dog in this clash, it will be interesting to see whether the former can continue its strong showing altogether.\n\nMeanwhile, FEARX is like a dark horse in the LCK Cup 2026. With players like Diable, VicLa, and others, the team is capable of going"
           },
           {
-            "url": "https://egamersworld.com/blog/lck-cup-2026-play-off-schedule-and-play-in-results-444B0hIC8",
-            "title": "LCK Cup 2026 Play-off Schedule and Play-in - Results",
-            "snippet": "All series will be played in a Best of 5 format (up to three wins), so accidental results are practically excluded. All matches will be played using Fearless Draft, where champions that have already been picked by either team in the series will be banned. This mode was released and began to be fully applied in all tournaments starting last year. In my opinion, this is one of the best decisions for esports. Viewers will stop seeing the same champions in Bo5 encounters, the games become more spect"
+            "url": "https://gol.gg/game/stats/74457/page-preview/",
+            "title": "T1 vs BNK FearX preview - LCK Cup 2026 PLAYOFFS.ROUND2",
+            "snippet": "| T1 | |\n --- |\n| T1 | |\n| Win Rate | |  |  |  --- | |  |  |  79% 11W - 3L |\n| First Blood | |  |  |  --- | |  |  |  59.4% |\n| First Tower | |  |  |  --- | |  |  |  78.6% |\n| Damage | |  |  |  |  |  |  |  |  ---  ---  ---  | 23% | 18% | 22% | 29% | 8% | Victory | AAA | | [...] T1\n\n|  |  |\n --- |\n|  |  |\n\n|  |  |\n --- |\n|  |  |\n\n|  |  |\n --- |\n|  |  |\n\n|  |  |  |  |  |  |  |\n ---  ---  --- \n| 23% | 18% | 22% | 29% | 8% | Victory | AAA |\n\n|  |  |  |\n --- \n| |  |  |  |  |  |  ---  ---  |  |  |  |  "
           },
           {
-            "url": "https://escorenews.com/en/lol/lck-cup-2026/playoff/t1-vs-fearx-633505",
-            "title": "Match T1 vs BFX on LCK Cup 2026 - LoL - Escorenews.com",
-            "snippet": "Match T1 vs BFX on LCK Cup 2026. LoL • Phase 2 • Upper Bracket, Round 2 • 2026-02-15 08:06:00 • Best of 5. Stats · Event Group Stage Playoff. Streams."
+            "url": "https://www.reddit.com/r/leagueoflegends/comments/1r59m17/t1_vs_bnk_fearx_lck_cup_2026_playoffs_upper/",
+            "title": "T1 vs. BNK FEARX / LCK Cup 2026 Playoffs - Reddit",
+            "snippet": "MATCH 1: BFX vs. T1. Winner: BNK FEARX in 31m | MVP: tbd (tbd). Bans 1, Bans 2, G, K"
           },
           {
-            "url": "https://www.youtube.com/watch?v=dSOnV9Kx1zQ",
-            "title": "DNS vs BFX Highlights Game 5 | LCK CUP 2026 Playoffs - YouTube",
+            "url": "https://www.youtube.com/watch?v=kroqXkVskZU",
+            "title": "T1 vs BFX Highlights ALL GAMES | LCK CUP 2026 - YouTube",
             "snippet": "Check out more OPLoLReplay Videos Here: - https://www.youtube.com/watch?v=efCeUGIGPRE ✓ Turn on the ' ' to get notifications for new uploads"
           },
           {
@@ -379,8 +424,8 @@
         "summary": "",
         "recommendedOutcome": "Yes",
         "confidence": "Medium",
-        "reasoning": "The research indicates T1 has been performing well with strong drafting and team coordination, and they already defeated FEARX in the group stage. However, the victory was not 'clinical,' suggesting FEARX remains competitive. The current market price of 67¢ for T1 reflects this uncertainty.",
-        "searchedAt": "2026-02-15T09:29:35.995Z"
+        "reasoning": "The research shows T1 has a strong 79% win rate and dominates key metrics like first tower (78.6%) and first blood (59.4%). However, their previous win against FEARX was not clinical, suggesting FEARX could be competitive despite being the underdog.",
+        "searchedAt": "2026-02-15T10:23:19.658Z"
       }
     },
     {
@@ -390,50 +435,50 @@
       "slug": "russia-x-ukraine-ceasefire-before-2027",
       "endDate": "2026-12-31T00:00:00Z",
       "outcomePrices": "[\"0.415\", \"0.585\"]",
-      "volume": "9545908.254289",
+      "volume": "9545975.383609",
       "volume24hr": 195326.8124440002,
-      "liquidityNum": 500103.3629,
+      "liquidityNum": 501354.9144,
       "clobTokenIds": "[\"104071616575689490708756996503755160411785604144351427331378560378097635400347\", \"27911616648163853231017805596118911526202185567944724228908312975649746722206\"]",
       "source": "market-scan",
       "isInformationDriven": true,
-      "informationNote": "The research shows ongoing peace talks scheduled for February 17-18, 2026, with Ukraine expressing willingness to compromise and hold elections under certain conditions. However, there is no indication of an imminent ceasefire agreement, and Ukraine's demands for 20-year US security guarantees suggest significant obstacles remain. The current market price of 41.5¢ for 'Yes' may already reflect this limited progress.",
+      "informationNote": "Peace negotiations and diplomatic progress can predict Russia-Ukraine ceasefire likelihood",
       "firstSeenAt": "2026-02-15T09:30:40.302Z",
-      "lastUpdatedAt": "2026-02-15T09:30:40.302Z",
+      "lastUpdatedAt": "2026-02-15T10:44:38.344Z",
       "orderBook": null,
       "researchResult": {
         "query": "Russia x Ukraine ceasefire by end of 2026 latest news 2026",
         "sources": [
-          {
-            "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-february-14-2026/",
-            "title": "Russian Offensive Campaign Assessment, February 14, 2026 | ISW",
-            "snippet": "Ukrainian President Volodymyr Zelensky reiterated Ukraine’s willingness to compromise ahead of trilateral US-Ukrainian-Russian talks in Geneva, Switzerland, on February 17 to 18. Zelensky stated on February 14 that Ukraine is ready to hold elections as quickly as possible, provided a sustained ceasefire, and called for a two-month ceasefire and security guarantees in order to do so. Zelensky noted that if a two-month ceasefire is not possible, then Ukraine at least needs “many days” to prepare f"
-          },
           {
             "url": "https://www.cbsnews.com/news/ukraine-russia-war-us-3rd-round-peace-talks-zelenskyy-says-up-to-trump/",
             "title": "As Ukraine and Russia confirm new round of peace talks with U.S. ...",
             "snippet": "Watch CBS News\n\n# As Ukraine and Russia confirm new round of peace talks with U.S., Zelenskyy says its up to Trump\n\nFebruary 13, 2026 / 11:46 AM EST\n/ CBS News\n\nKyiv —The governments of Russia and Ukraine confirmed Friday that they would participate in a third round of U.S.-mediated peace talks next week, on Feb. 17 and 18 in Geneva. There have already been two rounds of talks under this  trilateral format so far this year, held in Abu Dhabi, but next week's session will be the first on European"
           },
           {
-            "url": "https://www.youtube.com/watch?v=vNqnPuBvsOE",
-            "title": "Russia Wants Ukraine to Surrender the Donbas. Here's Why that's ...",
-            "snippet": "... 2026/02/04/world/europe/ukraine-russia-war-donbas-region.html www ... Join the community and discuss current flashpoints in real time:"
-          },
-          {
             "url": "https://www.theguardian.com/world/2026/feb/14/ukraine-wants-20-year-us-security-guarantee-to-sign-peace-deal",
             "title": "Ukraine wants 20-year US security guarantee to sign peace deal",
-            "snippet": "Skip to navigationSkip to navigation\n\nPrint subscriptions\n\nSearch jobs\n\nSign in\n\n# Ukraine wants 20-year US security guarantee to sign peace deal\n\nSpeaking in Munich, Volodymyr Zelenskyy also called for a clear date for his country to be allowed to join the EU\n\nUkraine wants security guarantees for a minimum of 20 years from the US before it can sign a peace deal with dignity, Volodymyr Zelenskyy said ahead of talks with Russia and the US scheduled for next week.\n\nSpeaking in Munich on Saturday,"
+            "snippet": "Skip to navigationSkip to navigation\n\nPrint subscriptions\n\nSign in\n\n# Ukraine wants 20-year US security guarantee to sign peace deal\n\nSpeaking in Munich, Volodymyr Zelenskyy also called for a clear date for his country to be allowed to join the EU\n\nUkraine wants security guarantees for a minimum of 20 years from the US before it can sign a peace deal with dignity, Volodymyr Zelenskyy said ahead of talks with Russia and the US scheduled for next week.\n\nSpeaking in Munich on Saturday, he also call"
           },
           {
             "url": "https://www.theguardian.com/world/2026/feb/14/ukraine-war-briefing-conflict-could-end-if-russia-economically-or-militarily-exhausted-says-germanys-merz",
             "title": "Ukraine war briefing: conflict could end if Russia economically or ...",
             "snippet": "Ukraine could hold elections if there was a two to three month ceasefire with Russia, said Ukrainian President Volodymyr Zelenskyy.Speaking at the Munich Security Conference Zelenskyy said he would be happy, in principle, to hold a poll “as quick as possible,” but said the war had to stop first, and Ukraine had to be given security guarantees. “If president Trump … pushes Putin [into a] ceasefire [that will last for] two, three months, we will do elections.” Zelenskyy also said Trump wanted to a"
+          },
+          {
+            "url": "https://www.aljazeera.com/news/2026/2/15/zelenskyy-says-us-too-often-pushes-ukraine-not-russia-for-concessions",
+            "title": "Zelenskyy says US 'too often' pushes Ukraine, not Russia, for ...",
+            "snippet": "Zelenskyy said Russia had to accept a ceasefire monitoring ‌mission ‌and an exchange of prisoners of war. He estimated that Russia currently has about 7,000 Ukrainian soldiers, while Kyiv has more than 4,000 Russian personnel.\n\nHe also acknowledged feeling “a little bit” of pressure from Trump, who on Friday urged him not to miss the “opportunity” to make peace and told him “to get moving”. Zelenskyy also called for greater action from Ukraine’s allies to press Russia into making peace, both in "
+          },
+          {
+            "url": "https://carnegieendowment.org/emissary/2026/02/trump-russia-ukraine-deal-what-if",
+            "title": "What If Trump Gets His Russia-Ukraine Deal?",
+            "snippet": "As a result of Washington’s unrelenting pressure, Ukrainian officials have gone to great lengths to show flexibility. Last spring, Zelensky agreed to Trump’s initial proposal of an unconditional ceasefire. Later in the year, at Trump’s insistence, he said he was open to abandoning Ukraine’s bid for NATO membership and accepting certain limits on the size of Ukraine’s military. Zelensky has even entertained the possibility that Ukrainian troops could withdraw from the remaining parts of the Donet"
           }
         ],
         "summary": "",
         "recommendedOutcome": "No",
-        "confidence": "Low",
-        "reasoning": "The research shows ongoing peace talks scheduled for February 17-18, 2026, with Ukraine expressing willingness to compromise and hold elections under certain conditions. However, there is no indication of an imminent ceasefire agreement, and Ukraine's demands for 20-year US security guarantees suggest significant obstacles remain. The current market price of 41.5¢ for 'Yes' may already reflect this limited progress.",
-        "searchedAt": "2026-02-15T09:30:40.301Z"
+        "confidence": "Medium",
+        "reasoning": "The research indicates ongoing peace talks and Ukraine's willingness to consider a ceasefire if certain conditions are met, including US security guarantees and a potential two to three month ceasefire. However, the current market price of 41.5¢ for 'Yes' suggests the market is already pricing in some probability of a ceasefire. The research does not provide strong evidence that a ceasefire will definitely be reached by the end of 2026, as key issues like security guarantees and territorial disputes remain unresolved.",
+        "searchedAt": "2026-02-15T10:23:58.653Z"
       }
     },
     {
@@ -443,50 +488,50 @@
       "slug": "lal-ray-mad-2026-02-14-mad",
       "endDate": "2026-02-14T15:15:00Z",
       "outcomePrices": "[\"0.535\", \"0.465\"]",
-      "volume": "800800.583269",
+      "volume": "864595.649198",
       "volume24hr": 708957.3451350001,
-      "liquidityNum": 139275.9341,
+      "liquidityNum": 179885.2258,
       "clobTokenIds": "[\"14131660659890666476692496448221937210083742500571931626005680534827100425296\", \"74832864219258417153336611869763143726463839211689680846229387598716093230854\"]",
       "source": "market-scan",
       "isInformationDriven": true,
-      "informationNote": "The research provides limited relevant information about Atlético Madrid's upcoming game on February 14, 2026. While it mentions Atlético Madrid's recent 4-0 win over Barcelona, this was a Copa del Rey match, not the game in question. The current market price of 53.5¢ for Yes suggests the market is already pricing in some advantage for Atlético Madrid, but the research does not provide clear evidence to support this.",
+      "informationNote": "Football match outcome can be predicted by team form, head-to-head records, and player availability",
       "firstSeenAt": "2026-02-15T09:30:40.302Z",
-      "lastUpdatedAt": "2026-02-15T09:30:40.302Z",
+      "lastUpdatedAt": "2026-02-15T10:44:38.344Z",
       "orderBook": null,
       "researchResult": {
         "query": "Club Atlético de Madrid win on 2026-02-14 latest news 2026",
         "sources": [
-          {
-            "url": "https://www.aljazeera.com/sports/2026/2/14/real-madrid-thrash-real-sociedad-4-1-to-move-top-of-la-liga",
-            "title": "Real Madrid thrash Real Sociedad 4-1 to move top of La Liga",
-            "snippet": "# Real Madrid thrash Real Sociedad 4-1 to move top of La Liga\n\nVinicius Jr strikes twice ⁠from ⁠the penalty spot as Madrid move provisionally above Barcelona, who play Girona on Monday.\n\nMADRID, SPAIN - FEBRUARY 14: Vinicius Junior of Real Madrid scores his team's fourth goal from the penalty spot during the LaLiga EA Sports match between Real Madrid CF and Real Sociedad at Estadio Santiago Bernabeu on February 14, 2026 in Madrid, Spain. (Photo by Angel Martinez/Getty Images)\n\nShare\n\nSave\n\nVinic"
-          },
           {
             "url": "https://www.barcablaugranes.com/barcelona-news/112725/fc-barcelona-news-14-february-2026-fallout-atletico-madrid-defeat-raphinha-returns-training",
             "title": "FC Barcelona News: 14 February 2026; Fallout from Atlético Madrid ...",
             "snippet": "Raphinha joins part of group training - FC BarcelonaThursday’s heavy winds that rattled Catalonia had died down, but it was a rainy morning that greeted the players at the Ciutat Esportiva Joan Gamper this Friday. The Tito Vilanova was the venue, with the players naturally in a despondent modd after the serious setback of a 4-0 defeat at Atlético Madrid the night before.\n\nSix reasons to believe in a comeback against Atlético Madrid - FC BarcelonaAll in all, it was a match to forget, but Hansi Fl"
           },
           {
+            "url": "https://www.espn.com/soccer/report/_/gameId/401859849",
+            "title": "Atlético 4-0 Barcelona (Feb 12, 2026) Game Analysis - ESPN",
+            "snippet": "Antoine Griezmann gave Atlético a 2-0 lead by scoring in the 14th, Lookman added a third in the 33rd and Julián Álvarez got a fourth goal in first-half stoppage time.\n\nBarcelona prevented further damage in the second half but saw defender Eric García sent off for a rash challenge in the 85th minute. The LaLiga leaders also had a Pau Cubarsí goal ruled out early in the second half after a lengthy check from the video assistant referee.\n\nAntoine Griezmann scored in Atlético Madrid's win over his f"
+          },
+          {
+            "url": "https://www.fotmob.com/news/eusq9mt3325p1f5wb7rp0mqqa-simeone-urges-atletico-maintain-high-levels-from-copa-del-rey-laliga",
+            "title": "Simeone urges Atletico to maintain high levels from Copa del Rey in ...",
+            "snippet": "Atleti are unbeaten in their last eight away games against Vallecano in LaLiga (W6 D2), their longest run against them in the competition.\n\nLos Rojiblancos have also lost just two of their last 10 away matches in LaLiga (W3 D5), having lost three of their previous five (W1 D1).\n\nVallecano have lost each of their last three LaLiga games and failed to win any of their last 17 matches against Atletico in the competition (D3 L14).\n\nThis is their longest current winless streak against any opponent in"
+          },
+          {
             "url": "https://www.newsnow.com/us/Sports/Soccer/La+Liga/Atletico+Madrid",
             "title": "Atletico Madrid News, Atléti Transfer News & Rumours - NewsNow",
-            "snippet": "NewsNow\n\n# Atletico Madrid  Share\n\nShare\n\n## Latest\n\n#### About our Atlético Madrid news\n\nLatest news on Atlético Madrid, providing comprehensive coverage of La Liga, Champions League, transfer updates, and insights into Los Colchoneros, one of Spain's most successful and popular football clubs.\n\nAtlético Madrid, founded in 1903, is one of the most iconic and accomplished football clubs in Spain. Based in the nation's capital, the club has won 11 La Liga titles, 10 Copa del Rey trophies, and sev"
+            "snippet": "Stay up-to-date with the latest news, match reports, and expert analysis on Atlético Madrid with our comprehensive NewsNow feed. Our coverage includes transfer rumours, injury updates, press conferences, and in-depth features that provide a behind-the-scenes look at one of Spain's most beloved football institutions.\n\n#### News Now\n\n#### Our Sites\n\n#### Work with us\n\n#### Legal\n\nNewsNow\n\n© Copyright 1997 - 2026 NewsNow Publishing\nLimited. All rights reserved. [...] NewsNow\n\n# Atletico Madrid  Sha"
           },
           {
-            "url": "https://www.fcbarcelona.com/en/football/first-team/news/4448060/much-changed-atletico-madrid-since-last-meeting",
-            "title": "Much changed Atlético Madrid since last meeting - FC Barcelona",
-            "snippet": "# Much changed Atlético Madrid since last meeting\n\nThe last remaining obstacle standing in between FC Barcelona and another Copa del Rey final is Diego Simeone's Atlético Madrid side. The two team meet on Thursday, kick off 9pm CET, at the Riyadh Air Metropolitano stadium in the first leg of their semi-final. The teams have already met once this season in La Liga with Barça taking an important 3-1 win back in December. Since that game the transfer window in January has come and gone with Atlétic"
-          },
-          {
-            "url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/simeone-urges-atletico-to-maintain-high-levels-from-copa-del-rey-in-laliga-2026-02-14",
-            "title": "Simeone urges Atletico to maintain high levels from Copa del Rey in ...",
-            "snippet": "It is his most in the competition against a single opponent, while another goal here could take him clear as Atletico's top scorer this season (currently seven, level with Alvarez).\n\nMATCH PREDICTION – ATLETICO MADRID WIN\n\nSimeone has won 80% of his matches as Atletico coach against Rayo Vallecano in LaLiga (W16 D3 L1); only against Osasuna (85%) and Getafe (80.8%) does he have a better win percentage in the competition, against rivals he has faced at least 15 times.\n\nAtleti are unbeaten in thei"
+            "url": "https://www.football-espana.net/2026/02/14/329985",
+            "title": "Barcelona file complaint following controversial disallowed goal",
+            "snippet": "# Barcelona file referee complaint following controversial disallowed goal against Atletico Madrid\n\nBarcelona were left very unhappy after their damaging 4-0 defeat at the hands of Atletico Madrid on Thursday – not only with the result and manner of their performance, but also with the officiating team.\n\nWith the score at 4-0, Barcelona were denied a way back into the match after Pau Cubarsi’s goal was chopped off following an 8-minute VAR check. The Catalans are adamant that it should have stoo"
           }
         ],
         "summary": "",
         "recommendedOutcome": "No",
         "confidence": "Low",
-        "reasoning": "The research provides limited relevant information about Atlético Madrid's upcoming game on February 14, 2026. While it mentions Atlético Madrid's recent 4-0 win over Barcelona, this was a Copa del Rey match, not the game in question. The current market price of 53.5¢ for Yes suggests the market is already pricing in some advantage for Atlético Madrid, but the research does not provide clear evidence to support this.",
-        "searchedAt": "2026-02-15T09:29:46.250Z"
+        "reasoning": "The research only provides information about a recent Atlético Madrid victory over Barcelona on February 12, 2026, with no details about the upcoming February 14, 2026 game. The current market price of 53.5¢ for Yes suggests the market already prices in some likelihood of an Atlético win, but there is insufficient evidence to confidently predict the outcome of the future match.",
+        "searchedAt": "2026-02-15T10:23:30.133Z"
       }
     },
     {
@@ -496,15 +541,15 @@
       "slug": "us-strikes-iran-by-march-31-2026-393-221-132-633-215-592-866-184-321-377-931-222-297-655-719-935-944-321-534-925-937-744-476-586-454-914-676-972-362-876-771-213-554-443-439-287-519-563-393-256",
       "endDate": "2026-06-30T00:00:00Z",
       "outcomePrices": "[\"0.315\", \"0.685\"]",
-      "volume": "8896124.537373",
+      "volume": "8927869.821447",
       "volume24hr": 238730.02191999994,
-      "liquidityNum": 240844.6162,
+      "liquidityNum": 260105.0717,
       "clobTokenIds": "[\"114073431155826730926052468626599502581519892859155799641358176120253844422606\", \"102493900551645701521693125055452122755587721284263456800351297341161706805154\"]",
       "source": "market-scan",
       "isInformationDriven": true,
-      "informationNote": "The research shows escalating tensions and threats of military action from the US, but also indicates ongoing diplomatic efforts and negotiations. Trump has given Iran a one-month deadline to reach a deal, suggesting a preference for a negotiated solution over immediate military action. The current market price of 31.5¢ for 'Yes' may already reflect these tensions.",
+      "informationNote": "Geopolitical tensions and diplomatic developments can predict potential US-Iran military action",
       "firstSeenAt": "2026-02-15T09:30:40.303Z",
-      "lastUpdatedAt": "2026-02-15T09:30:40.303Z",
+      "lastUpdatedAt": "2026-02-15T10:44:38.344Z",
       "orderBook": null,
       "researchResult": {
         "query": "US strikes Iran by March 31, 2026 latest news 2026",
@@ -525,21 +570,21 @@
             "snippet": "Iran’s continued refusal to negotiate over its ballistic missile program comes after US President Donald Trump warned on February 12 that Iran has roughly one month to reach a deal. Trump added that the United States “ha[s] to make a deal with Iran” or it will be “very traumatic,” adding that Iran will face “a very difficult time” if the deal is not fair. Trump told Fox Business on February 10 that an acceptable deal with Iran would mean “no nuclear weapons, no missiles.” Trump also decided to d"
           },
           {
-            "url": "https://www.jpost.com/middle-east/article-886588",
-            "title": "US military preparing for potentially weeks-long Iran operations",
-            "snippet": "\"Sometimes you have to have fear. That's the only thing that really will get the situation taken care of,\" Trump said.\n\nUS President Donald Trump makes an announcement at the White House in Washington, D.C., U.S., February 12, 2026.\n\nAsked for comment on the preparations for a potentially sustained US military operation, White House spokesperson Anna Kelly said: \"President Trump has all options on the table with regard to Iran.\"\n\n\"He listens to a variety of perspectives on any given issue, but m"
-          },
-          {
             "url": "https://www.bbc.com/news/articles/clyz4y3zwz5o",
             "title": "Iran ready to consider compromises to reach nuclear deal ... - BBC",
             "snippet": "Trump has threatened strikes against Iran if a deal to curb its nuclear programme cannot be reached, with the US building up its military presence in the region.\n\nThis followed Iran's violent repression of nationwide anti-government protests last month, which human rights groups say killed many thousands of people.\n\nThe US and Iran held indirect talks in the Gulf state of Oman earlier in February, and Takht-Ravanchi, who confirmed a second round was set to take place in Geneva on Tuesday, said t"
+          },
+          {
+            "url": "https://www.pbs.org/newshour/politics/trump-says-change-in-power-in-iran-would-be-best-after-sending-2nd-aircraft-carrier-to-region",
+            "title": "Trump says change in power in Iran would be 'best' after ... - PBS",
+            "snippet": "Madhani reported from West Palm Beach, Fla., and Gambrell reported from Dubai, United Arab Emirates. Associated Press writer Josh Boak in Washington contributed to this report.\n\nSupport trusted journalism and civil dialogue.\n\nLeft:\nPresident Donald Trump speaks to the press before boarding Air Force One en route to Florida, at Pope Army Airfield on Fort Bragg, North Carolina, Feb. 13, 2026. Photo by Elizabeth Frantz/Reuters\n\n## Related\n\nBy Jon Gambrell, Associated Press\n\nBy Jon Gambrell, Associa"
           }
         ],
         "summary": "",
         "recommendedOutcome": "No",
         "confidence": "Low",
-        "reasoning": "The research shows escalating tensions and threats of military action from the US, but also indicates ongoing diplomatic efforts and negotiations. Trump has given Iran a one-month deadline to reach a deal, suggesting a preference for a negotiated solution over immediate military action. The current market price of 31.5¢ for 'Yes' may already reflect these tensions.",
-        "searchedAt": "2026-02-15T09:29:55.652Z"
+        "reasoning": "The research shows escalating tensions between the US and Iran, with Trump threatening strikes if no deal is reached within a month. However, there are also ongoing diplomatic talks in Oman and Geneva, suggesting both sides are still pursuing a negotiated solution. The current market price of 31.5¢ for 'Yes' may already reflect this uncertainty.",
+        "searchedAt": "2026-02-15T10:23:41.540Z"
       }
     },
     {
@@ -548,51 +593,51 @@
       "question": "Men's Group A - Switzerland vs. Czechia",
       "slug": "mwoh-swi-cze-2026-02-15",
       "endDate": "2026-02-15T22:59:59.999Z",
-      "outcomePrices": "[\"0.435\", \"0.565\"]",
-      "volume": "397110.293775",
+      "outcomePrices": "[\"0.445\", \"0.555\"]",
+      "volume": "424609.308284",
       "volume24hr": 220685.01996700003,
-      "liquidityNum": 112030.153,
+      "liquidityNum": 111986.0345,
       "clobTokenIds": "[\"109619013379291313569102963934446235288860150975599894320296327407566928282517\", \"103852953438951996450700565968028653843494697854766452336019166482765062569270\"]",
       "source": "market-scan",
       "isInformationDriven": true,
-      "informationNote": "The research shows both teams have identical 1-0-1-0 records with three points each, making this a closely matched game. The market is currently pricing Czechia as the favorite at 56.5¢, which seems reasonable given the lack of clear performance indicators favoring either team.",
+      "informationNote": "Hockey match outcome can be predicted by team rankings, recent performance, and head-to-head statistics",
       "firstSeenAt": "2026-02-15T09:30:40.303Z",
-      "lastUpdatedAt": "2026-02-15T09:30:40.303Z",
+      "lastUpdatedAt": "2026-02-15T10:44:38.344Z",
       "orderBook": null,
       "researchResult": {
         "query": "Men's Group A - Switzerland vs. Czechia latest news 2026",
         "sources": [
           {
-            "url": "https://www.nhl.com/news/2026-olympics-hockey-on-tap-news-and-notes-february-15",
-            "title": "2026 Milano Cortina Olympics On Tap: Switzerland, Czechia battle ...",
-            "snippet": "The game between Team Switzerland and Team Czechia at Santagiulia Arena on Sunday should determine which team finishes second in Group A and maintains a chance at the final automatic bid in to the quarterfinal. Both teams are 1-0-1-0 with three points through the first two games of the preliminary stage, with Switzerland beating France 4-0 on Thursday and Czechia beating France 6-3 on Friday. Team Switzerland will be without forward Kevin Fiala, who was stretchered off the ice in their 5-1 loss "
-          },
-          {
-            "url": "https://www.espn.com/olympics-mens-ice-hockey/game/_/gameId/401845677/czechia-switzerland",
-            "title": "Czechia vs. Switzerland (Feb 15, 2026) Live Score - ESPN",
-            "snippet": "Watch ESPN\nESPN Fantasy\n\n# Switzerland vs Czechia\n\nCZE\nSUI\n\n### Game Information\n\n| DATE | OPP | RESULT |\n --- \n| 2/13/26 | vsFRA | W6-3 |\n| 2/12/26 | vsCAN | L5-0 |\n| 2/15/22 | @SUI | L4-2 |\n| 2/12/22 | vsROC | W6-5 OT |\n| 2/11/22 | @SUI | W2-1 SO |\n\n| DATE | OPP | RESULT |\n --- \n| 2/13/26 | vsCAN | L5-1 |\n| 2/12/26 | vsFRA | W4-0 |\n| 2/15/22 | vsCZE | W4-2 |\n| 2/12/22 | @DEN | L5-3 |\n| 2/11/22 | vsCZE | L2-1 SO |\n\n### Men's Ice Hockey News\n\n2026 Winter Olympics: Live updates from Milan Cortina"
+            "url": "https://www.nytimes.com/athletic/olympics/mens-ice-hockey/game/czechia-vs-switzerland/hrANTQEnT1Dhw87z/",
+            "title": "Czechia vs Switzerland Box Score - February 15, 2026 - The Athletic",
+            "snippet": "The Athletic\n\nMen's Olympic Ice Hockey\n\nAdvertisement\n\nCzechia logo\nCzechia logo\n\nSwitzerland logo\nSwitzerland logo\n\nRecent Games\n\nCZE\nCZE\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nSUI\nSUI\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nRelated Stories\n\nTwitter\nTwitter\n\nFacebook\nFacebook\n\nInstagram\nInstagram\n\nDownload on the App Store\nDownload on the App Store\n\nGet it on Google Play\nGet it on Google Play"
           },
           {
             "url": "https://www.espn.co.uk/olympics-mens-ice-hockey/game/_/gameId/401845677/czechia-switzerland",
             "title": "Czechia vs. Switzerland (15 Feb, 2026) Live Score - ESPN (UK)",
-            "snippet": "Disney+\n\n# Switzerland vs Czechia\n\nCZE\nSUI\n\n### Game Information\n\n| DATE | OPP | RESULT |\n --- \n| 2/13/26 | vsFRA | W6-3 |\n| 2/12/26 | vsCAN | L5-0 |\n| 2/15/22 | @SUI | L4-2 |\n| 2/12/22 | vsROC | W6-5 OT |\n| 2/11/22 | @SUI | W2-1 SO |\n\n| DATE | OPP | RESULT |\n --- \n| 2/13/26 | vsCAN | L5-1 |\n| 2/12/26 | vsFRA | W4-0 |\n| 2/15/22 | vsCZE | W4-2 |\n| 2/12/22 | @DEN | L5-3 |\n| 2/11/22 | vsCZE | L2-1 SO |\n\n### Men's Ice Hockey News\n\n2026 Winter Olympics: Live updates from Milan Cortina\n\n## 2026 Winter"
+            "snippet": "Live coverage of the Czechia vs. Switzerland Olympics-mens-ice-hockey game on ESPN (UK), including live score, highlights and updated stats."
           },
           {
-            "url": "https://dknetwork.draftkings.com/2026/02/15/czechia-vs-switzerland-prediction-pick-for-winter-olympics-mens-hockey-on-sunday-2-15-26/",
-            "title": "Czechia vs. Switzerland prediction, pick for Winter Olympics Men's ...",
-            "snippet": "DraftKings Network Logo\nDraftKings Network Logo\n\n# Czechia vs. Switzerland prediction, pick for Winter Olympics Men’s Hockey on Sunday 2/15/26\n\nCharlie Cummings breaks down his prediction and pick for the Czechia vs. Switzerland men’s hockey matchup at the 2026 Winter Olympics.\n\nPublished Feb 15, 2026 2:10 AM EST\n\nMILAN, ITALY - FEBRUARY 12: David Pastrnak of Czechia in action during the Men's Preliminary Group A match between Czechia and Canada on day six of the Milano Cortina 2026 Winter Olymp"
+            "url": "https://www.nhl.com/news/2026-olympics-hockey-on-tap-news-and-notes-february-15",
+            "title": "2026 Milano Cortina Olympics On Tap: Switzerland, Czechia battle ...",
+            "snippet": "2026 Milano Cortina Olympics On Tap: Switzerland, Czechia battle for quarterfinal bid. Canada clinches Group A, eyes sweep of preliminary round;"
           },
           {
-            "url": "https://www.nytimes.com/athletic/olympics/mens-ice-hockey/game/czechia-vs-switzerland/hrANTQEnT1Dhw87z/",
-            "title": "Czechia vs Switzerland Box Score - February 15, 2026 - The Athletic",
-            "snippet": "The Athletic\n\nMen's Olympic Ice Hockey\n\nAdvertisement\n\nCzechia logo\nCzechia logo\n\nSwitzerland logo\nSwitzerland logo\n\nRecent Games\n\nCZE\nCZE\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nSUI\nSUI\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nlogo\nlogo\n\nRelated Stories\n\nTwitter\nTwitter\n\nFacebook\nFacebook\n\nInstagram\nInstagram\n\nDownload on the App Store\nDownload on the App Store\n\nGet it on Google Play\nGet it on Google Play"
+            "url": "https://www.espn.com/olympics-mens-ice-hockey/game/_/gameId/401845677/czechia-switzerland",
+            "title": "Czechia vs. Switzerland (Feb 15, 2026) Live Score - ESPN",
+            "snippet": "Live coverage of the Czechia vs. Switzerland Olympics-mens-ice-hockey game on ESPN, including live score, highlights and updated stats."
+          },
+          {
+            "url": "https://thehockeywriters.com/2026-olympics-mens-hockey-day-5-preview-preliminary-round-wraps-up-with-four-big-matchups/",
+            "title": "2026 Olympics Men's Hockey Day 5 Preview: Preliminary Round ...",
+            "snippet": "Czechia has the offensive firepower to counter the Swiss's solid defensive game, led by David Pastrnak (Boston Bruins) and Martin Necas ("
           }
         ],
         "summary": "",
         "recommendedOutcome": "No",
         "confidence": "Low",
-        "reasoning": "The research shows both teams have identical 1-0-1-0 records with three points each, making this a closely matched game. The market is currently pricing Czechia as the favorite at 56.5¢, which seems reasonable given the lack of clear performance indicators favoring either team.",
-        "searchedAt": "2026-02-15T09:30:10.094Z"
+        "reasoning": "The research provides only general preview information about the upcoming game between Czechia and Switzerland, with no specific data on team performance, player injuries, or recent form that would indicate a clear favorite. The current market price of 56¢ for No (Czechia) suggests the market already has some information, but without concrete details from the research, it's difficult to determine if this represents good value.",
+        "searchedAt": "2026-02-15T10:23:50.500Z"
       }
     },
     {
@@ -601,16 +646,16 @@
       "question": "Counter-Strike: Natus Vincere vs MOUZ (BO3) - PGL Cluj-Napoca Group Stage",
       "slug": "cs2-navi-mouz-2026-02-15",
       "endDate": "2026-02-15T14:10:00Z",
-      "outcomePrices": "[\"0.255\", \"0.745\"]",
-      "volume": "315446.943373",
+      "outcomePrices": "[\"0.0005\", \"0.9995\"]",
+      "volume": "491999.243818",
       "volume24hr": 213920.86494800006,
-      "liquidityNum": 33099.423,
+      "liquidityNum": 360535.67392,
       "clobTokenIds": "[\"92978951635356321912006247384647479969828523835746560081375670093822311226612\", \"12547049649030127599135506741209005675363934860847758132117071099451717419977\"]",
       "source": "market-scan",
       "isInformationDriven": true,
       "informationNote": "The research provides only basic match information and team rosters without any performance data, head-to-head records, or recent form analysis. The current market price of 74.5¢ for MOUZ suggests the market already has information not captured in this research. Without specific competitive insights, there's insufficient evidence to confidently recommend betting on Natus Vincere.",
       "firstSeenAt": "2026-02-15T09:30:40.303Z",
-      "lastUpdatedAt": "2026-02-15T09:30:40.303Z",
+      "lastUpdatedAt": "2026-02-15T10:44:38.344Z",
       "orderBook": null,
       "researchResult": {
         "query": "Counter-Strike: Natus Vincere vs MOUZ (BO3) - PGL Cluj-Napoca Group Stage latest news 2026",
@@ -964,12 +1009,222 @@
       "totalPositions": 4,
       "portfolioValue": 1000,
       "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:12:36.245Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:13:36.254Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:14:36.263Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:15:36.271Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:16:36.280Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:17:36.289Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:18:36.297Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:19:36.305Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:20:31.659Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1000,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:21:39.556Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:24:39.585Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:25:39.595Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:26:39.599Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:27:39.605Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:28:39.606Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:29:39.614Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:30:39.622Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:31:39.632Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:32:39.640Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:33:39.649Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:34:39.659Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:35:39.669Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:36:39.678Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:37:39.688Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:38:39.698Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:39:39.708Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:40:39.717Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:41:39.726Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:42:39.728Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
+    },
+    {
+      "timestamp": "2026-02-15T10:43:39.737Z",
+      "positionsUpdated": 4,
+      "totalPositions": 4,
+      "portfolioValue": 1500,
+      "totalPnl": 0
     }
   ],
   "stats": {
-    "totalScans": 1,
-    "totalInvestments": 7,
-    "lastScanAt": "2026-02-15T09:30:40.306Z",
-    "lastWatcherRunAt": "2026-02-15T10:11:36.237Z"
+    "totalScans": 2,
+    "totalInvestments": 8,
+    "lastScanAt": "2026-02-15T10:23:58.654Z",
+    "lastWatcherRunAt": "2026-02-15T10:43:39.737Z"
   }
 }

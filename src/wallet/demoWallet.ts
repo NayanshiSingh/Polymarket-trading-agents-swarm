@@ -129,16 +129,48 @@ export function openPosition(
         }
     }
 
-    // Check for duplicate position
+    // Check for existing position — allow adding to it (averaging in)
     const existing = wallet.positions.find(
         (p) =>
             p.conditionId === deal.market.conditionId &&
             p.outcome === betOutcome &&
             p.status === "open"
     );
+
     if (existing) {
-        console.log(`  ⚠️  Already have a position on this market (${betOutcome})`);
-        return null;
+        // ADD TO EXISTING POSITION (average in)
+        const newShares = amount / entryPrice;
+        const totalAmount = existing.amount + amount;
+        const totalShares = existing.shares + newShares;
+        const avgEntryPrice = totalAmount / totalShares;
+
+        existing.amount = totalAmount;
+        existing.shares = totalShares;
+        existing.entryPrice = avgEntryPrice;
+
+        wallet.currentBalance -= amount;
+
+        // Save to DB
+        if (config) {
+            const db = loadDb(config);
+            // Update the trade in DB too
+            const dbTrade = db.trades.find(t => t.conditionId === existing.conditionId && t.status === "open");
+            if (dbTrade) {
+                dbTrade.amount = totalAmount;
+                dbTrade.shares = totalShares;
+                dbTrade.entryPrice = avgEntryPrice;
+            }
+            db.wallet = wallet;
+            saveDb(db);
+        }
+
+        saveWallet(wallet, config);
+
+        console.log(
+            `  ✅ Added $${amount.toFixed(2)} to existing position on "${deal.market.question.slice(0, 50)}..." → ${betOutcome} (Total: $${totalAmount.toFixed(2)}, Avg: ${(avgEntryPrice * 100).toFixed(1)}¢)`
+        );
+
+        return existing;
     }
 
     const shares = amount / entryPrice;
