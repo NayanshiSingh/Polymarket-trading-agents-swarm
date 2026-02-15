@@ -1,0 +1,35 @@
+{
+    "name": "polymarket-bot",
+    "version": "2.0.0",
+    "description": "Polymarket deal finder bot with arbitrage scanner, WebSocket feed, and dashboard",
+    "type": "module",
+    "scripts": {
+        "scan": "tsx src/index.ts scan",
+        "invest": "tsx src/index.ts invest",
+        "discover": "tsx src/index.ts discover",
+        "research": "tsx src/index.ts research",
+        "arb": "tsx src/index.ts arb",
+        "portfolio": "tsx src/index.ts portfolio",
+        "trades": "tsx src/index.ts trades",
+        "watch": "tsx src/watcher.ts --daemon",
+        "watch:once": "tsx src/watcher.ts",
+        "ws": "tsx src/wsWatcher.ts",
+        "dashboard": "cd dashboard && npm run dev",
+        "start": "concurrently \"npm run ws\" \"npm run dashboard\" --names \"WS,DASH\" --prefix-colors \"yellow,magenta\"",
+        "dev": "tsx src/index.ts"
+    },
+    "dependencies": {
+        "@openrouter/sdk": "^0.1.0",
+        "@tavily/core": "^0.7.1",
+        "axios": "^1.7.0",
+        "dotenv": "^16.4.0",
+        "ws": "^8.18.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.11.0",
+        "@types/ws": "^8.5.0",
+        "concurrently": "^9.2.1",
+        "tsx": "^4.7.0",
+        "typescript": "^5.4.0"
+    }
+}

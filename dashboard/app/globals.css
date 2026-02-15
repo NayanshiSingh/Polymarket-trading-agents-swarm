@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-space-mono: 'Space Mono', monospace;
+  --font-archivo: 'Archivo Black', sans-serif;
+
+  --color-orange: #FF4D00;
+  --color-black: #111111;
+  --color-white: #FFFFFF;
+  --color-bg: #F0F0F0;
+  --color-grid: #E5E5E5;
+  --color-green: #00D166;
+  --color-red: #FF3333;
+
+  --border-thick: 4px solid var(--color-black);
+  --shadow-hard: 6px 6px 0px var(--color-black);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-black);
+  font-family: var(--font-space-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-archivo);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 0.9;
+}
+
+/* Utilities */
+.brutalist-border {
+  border: var(--border-thick);
+}
+
+.brutalist-shadow {
+  box-shadow: var(--shadow-hard);
+}
+
+.text-orange {
+  color: var(--color-orange);
+}
+
+.bg-orange {
+  background-color: var(--color-orange);
+}
+
+/* Animation: Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--color-black);
+  color: var(--color-orange);
+  padding: 0.5rem 0;
+  font-family: var(--font-archivo);
+  letter-spacing: 2px;
+  border-bottom: var(--border-thick);
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 30s linear infinite;
+  padding-left: 100%;
+  /* Start from off-screen */
+}
+
+/* Pause animation on hover */
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-left: var(--border-thick);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-orange);
+  border: 2px solid var(--color-black);
+}
