@@ -17,38 +17,44 @@ export function readDb() {
 
 export async function GET() {
     const db = readDb();
-    if (!db) {
-        return NextResponse.json({ error: "No database found" }, { status: 404 });
-    }
 
-    const wallet = db.wallet;
-    const trades = db.trades || [];
+    // Default starting state if no DB or wallet found
+    const defaultWallet = {
+        currentBalance: 1000, // Default starting cash
+        initialBalance: 1000,
+        positions: [],
+        lastUpdated: new Date().toISOString()
+    };
+
+    const wallet = db?.wallet || defaultWallet;
+    const trades = db?.trades || [];
     const openTrades = trades.filter((t: any) => t.status === "open");
     const closedTrades = trades.filter((t: any) => t.status === "closed");
 
     const openValue = wallet.positions?.reduce(
-        (sum: number, p: any) => sum + p.shares * p.currentPrice, 0
+        (sum: number, p: any) => sum + (p.shares * p.currentPrice), 0
     ) || 0;
 
-    const totalValue = wallet.currentBalance + openValue;
-    const totalPnl = totalValue - wallet.initialBalance;
-    const pnlPercent = wallet.initialBalance > 0
-        ? (totalPnl / wallet.initialBalance) * 100 : 0;
+    const totalValue = (wallet.currentBalance || 0) + openValue;
+    const initialBalance = wallet.initialBalance || totalValue;
+    const totalPnl = totalValue - initialBalance;
+    const pnlPercent = initialBalance > 0
+        ? (totalPnl / initialBalance) * 100 : 0;
 
     return NextResponse.json({
-        cash: wallet.currentBalance,
+        cash: wallet.currentBalance || 0,
         positionValue: openValue,
         totalValue,
         totalPnl,
         pnlPercent,
-        initialBalance: wallet.initialBalance,
+        initialBalance: initialBalance,
         openPositions: openTrades.length,
         closedPositions: closedTrades.length,
         totalTrades: trades.length,
         wins: closedTrades.filter((t: any) => t.pnl > 0).length,
         losses: closedTrades.filter((t: any) => t.pnl < 0).length,
-        lastUpdated: wallet.lastUpdated,
-        stats: db.stats,
-        watcherRuns: db.watcherLog?.length || 0,
+        lastUpdated: wallet.lastUpdated || new Date().toISOString(),
+        stats: db?.stats || { totalScans: 0, totalInvestments: 0 },
+        watcherRuns: db?.watcherLog?.length || 0,
     });
 }

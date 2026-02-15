@@ -51,13 +51,7 @@ async function startWsWatcher() {
     const db = loadDb(config);
     const openTrades = getOpenTrades(db);
 
-    if (openTrades.length === 0) {
-        console.log("\n📭 No open positions to track.");
-        console.log("💡 Run: npx tsx src/index.ts invest 3 50");
-        return;
-    }
-
-    // Build price state map
+    // Build price state map from open trades
     const priceMap = new Map<string, PriceState>();
     const tokenToCondition = new Map<string, string>();
 
@@ -77,15 +71,35 @@ async function startWsWatcher() {
         }
     }
 
-    // Collect unique condition IDs to subscribe to
-    const conditionIds = [...new Set(openTrades
+    // Collect unique condition IDs from open trades
+    const tradeConditionIds = openTrades
         .map((t) => t.conditionId)
-        .filter(Boolean)
-    )];
+        .filter(Boolean);
+
+    // Also collect condition IDs from discovery feed markets for live price updates
+    const marketConditionIds = (db.markets || [])
+        .map((m: any) => m.conditionId)
+        .filter(Boolean);
+
+    const conditionIds = [...new Set([...tradeConditionIds, ...marketConditionIds])];
+
+    if (conditionIds.length === 0) {
+        console.log("\n📭 No open positions or discovery markets to track.");
+        console.log("💡 Run a scan first: npx tsx src/index.ts scan");
+        console.log("   WebSocket server still running on port 8080 for dashboard...");
+        // Keep the process alive for the WS server even with nothing to subscribe to
+        return;
+    }
 
     console.log(`\n📡 Subscribing to ${conditionIds.length} market(s)...`);
-    for (const trade of openTrades) {
-        console.log(`  📌 ${trade.question.slice(0, 50)}... (${trade.outcome})`);
+    if (openTrades.length > 0) {
+        console.log(`  📌 ${openTrades.length} open position(s)`);
+        for (const trade of openTrades) {
+            console.log(`     ${trade.question.slice(0, 50)}... (${trade.outcome})`);
+        }
+    }
+    if (marketConditionIds.length > 0) {
+        console.log(`  📌 ${marketConditionIds.length} discovery market(s)`);
     }
 
     // Connect and subscribe
@@ -201,45 +215,54 @@ function handleMessage(msg: any, priceMap: Map<string, PriceState>) {
 
         for (const change of Array.isArray(changes) ? changes : [changes]) {
             const tokenId = change.asset_id || change.token_id || change.id;
+            const conditionId = change.condition_id || change.market || null;
             const price = parseFloat(change.price || change.mid || change.midpoint || "0");
 
             if (!tokenId || !price) continue;
 
             const state = priceMap.get(tokenId);
-            if (!state) continue;
 
-            const oldPrice = state.lastPrice;
-            const priceChange = price - oldPrice;
+            if (state) {
+                // This is an open trade — full price update
+                const oldPrice = state.lastPrice;
+                const priceChange = price - oldPrice;
 
-            if (Math.abs(priceChange) < 0.001) return; // Ignore tiny changes
+                if (Math.abs(priceChange) < 0.001) continue; // Ignore tiny changes
 
-            state.lastPrice = price;
-            state.lastUpdate = Date.now();
+                state.lastPrice = price;
+                state.lastUpdate = Date.now();
 
-            const pnl = (price - state.entryPrice) * (state.entryPrice > 0 ? (1 / state.entryPrice) : 0) * 100; // rough % calc, verified below
-            // Actually P&L is (currentValue - cost). 
-            // We don't have shares count here easily unless we look up in DB or store in PriceState.
-            // Let's just send the price and let frontend calc P&L, or better, send the percent.
-            const pnlValue = (price - state.entryPrice);
-            const pnlPercent = (pnlValue / state.entryPrice) * 100;
+                const pnlValue = (price - state.entryPrice);
+                const pnlPercent = state.entryPrice > 0 ? (pnlValue / state.entryPrice) * 100 : 0;
 
-            const changeIcon = priceChange > 0 ? "📈" : "📉";
-            const changeStr = priceChange > 0 ? `+${(priceChange * 100).toFixed(1)}¢` : `${(priceChange * 100).toFixed(1)}¢`;
+                const changeIcon = priceChange > 0 ? "📈" : "📉";
+                const changeStr = priceChange > 0 ? `+${(priceChange * 100).toFixed(1)}¢` : `${(priceChange * 100).toFixed(1)}¢`;
 
-            const time = new Date().toLocaleTimeString();
-            console.log(
-                `  ${changeIcon} [${time}] ${state.question.slice(0, 35)}... ` +
-                `${state.outcome} ${(price * 100).toFixed(1)}¢ (${changeStr}) ` +
-                `P&L: ${pnlPercent >= 0 ? "+" : ""}${pnlPercent.toFixed(1)}%`
-            );
+                const time = new Date().toLocaleTimeString();
+                console.log(
+                    `  ${changeIcon} [${time}] ${state.question.slice(0, 35)}... ` +
+                    `${state.outcome} ${(price * 100).toFixed(1)}¢ (${changeStr}) ` +
+                    `P&L: ${pnlPercent >= 0 ? "+" : ""}${pnlPercent.toFixed(1)}%`
+                );
 
-            // Broadcast to dashboard
-            broadcast({
-                type: "price_update",
-                tradeId: state.tradeId,
-                price: price,
-                pnlPercent: pnlPercent
-            });
+                // Broadcast trade-level update to dashboard
+                broadcast({
+                    type: "price_update",
+                    tradeId: state.tradeId,
+                    price: price,
+                    pnlPercent: pnlPercent
+                });
+            }
+
+            // Always broadcast a market-level price update for discovery feed
+            if (conditionId) {
+                broadcast({
+                    type: "market_price_update",
+                    conditionId: conditionId,
+                    tokenId: tokenId,
+                    price: price,
+                });
+            }
         }
     }
 }

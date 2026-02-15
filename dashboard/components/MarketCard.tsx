@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Market } from "@/types";
 
 export const MarketCard = ({
@@ -6,18 +6,35 @@ export const MarketCard = ({
     onResearch,
     onInvest,
     onClick,
-    researchingId
+    researchingId,
+    flash
 }: {
     market: Market,
     onResearch: (id: string) => void,
     onInvest: (id: string, outcome: string) => Promise<void>,
     onClick: (market: Market) => void,
-    researchingId: string | null
+    researchingId: string | null,
+    flash?: "up" | "down" | null
 }) => {
     const prices = JSON.parse(market.outcomePrices || "[0.5, 0.5]");
     const yesPrice = prices[0] * 100;
     const noPrice = prices[1] * 100;
     const isResearching = researchingId === market.conditionId;
+
+    // Track previous price for flash
+    const prevYes = useRef(yesPrice);
+    const [localFlash, setLocalFlash] = useState<"up" | "down" | null>(null);
+
+    useEffect(() => {
+        if (Math.abs(yesPrice - prevYes.current) > 0.05) {
+            setLocalFlash(yesPrice > prevYes.current ? "up" : "down");
+            prevYes.current = yesPrice;
+            const timer = setTimeout(() => setLocalFlash(null), 700);
+            return () => clearTimeout(timer);
+        }
+    }, [yesPrice]);
+
+    const effectiveFlash = flash || localFlash;
 
     // Investment Interaction State
     const [investStatus, setInvestStatus] = useState<"idle" | "investing" | "success" | "failed">("idle");
@@ -53,7 +70,7 @@ export const MarketCard = ({
     return (
         <div
             onClick={() => onClick(market)}
-            className="bg-white brutalist-border p-5 flex flex-col justify-between h-full relative group hover:-translate-y-1 hover:shadow-[8px_8px_0px_#000] transition-all duration-200 cursor-pointer"
+            className={`bg-white brutalist-border p-5 flex flex-col justify-between h-full relative group hover:-translate-y-1 hover:shadow-[8px_8px_0px_#000] transition-all duration-200 cursor-pointer ${effectiveFlash ? "card-updated" : ""}`}
         >
             <div>
                 <div className="flex justify-between items-start mb-2">
@@ -62,20 +79,24 @@ export const MarketCard = ({
                 </div>
                 <h3 className="text-lg font-bold leading-tight mb-4 line-clamp-2 min-h-[3.5rem]">{market.question}</h3>
 
-                {/* Probability Bars */}
+                {/* Animated Probability Bars */}
                 <div className="space-y-2 mb-4 font-mono text-xs">
                     <div className="flex items-center gap-2">
                         <span className="w-8">YES</span>
-                        <div className="flex-1 h-4 bg-gray-100 border border-black relative overflow-hidden">
-                            <div className="h-full bg-[#00D166]" style={{ width: `${yesPrice}%` }}></div>
-                            <span className="absolute right-1 top-0 bottom-0 flex items-center text-[10px] mix-blend-difference text-white">{yesPrice.toFixed(1)}%</span>
+                        <div className={`flex-1 h-4 bg-gray-100 border border-black relative overflow-hidden ${effectiveFlash === "up" ? "price-flash-up" : ""}`}>
+                            <div className="h-full bg-[#00D166] prob-bar" style={{ width: `${yesPrice}%` }}></div>
+                            <span className="absolute right-1 top-0 bottom-0 flex items-center text-[10px] mix-blend-difference text-white font-bold">
+                                {yesPrice.toFixed(1)}%
+                            </span>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
                         <span className="w-8">NO</span>
-                        <div className="flex-1 h-4 bg-gray-100 border border-black relative overflow-hidden">
-                            <div className="h-full bg-[#FF3333]" style={{ width: `${noPrice}%` }}></div>
-                            <span className="absolute right-1 top-0 bottom-0 flex items-center text-[10px] mix-blend-difference text-white">{noPrice.toFixed(1)}%</span>
+                        <div className={`flex-1 h-4 bg-gray-100 border border-black relative overflow-hidden ${effectiveFlash === "down" ? "price-flash-down" : ""}`}>
+                            <div className="h-full bg-[#FF3333] prob-bar" style={{ width: `${noPrice}%` }}></div>
+                            <span className="absolute right-1 top-0 bottom-0 flex items-center text-[10px] mix-blend-difference text-white font-bold">
+                                {noPrice.toFixed(1)}%
+                            </span>
                         </div>
                     </div>
                 </div>

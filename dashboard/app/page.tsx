@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import {
     LineChart,
@@ -20,6 +20,7 @@ import "./globals.css";
 import { Portfolio, Trade, Market } from "@/types";
 import { MarketCard } from "@/components/MarketCard";
 import { StatCard } from "@/components/StatCard";
+import { useSimulatedPrices } from "@/hooks/useSimulatedPrices";
 
 // --- Main Page ---
 
@@ -40,14 +41,42 @@ export default function Dashboard() {
     // Modal State
     const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null);
 
-    // Mock History for Portfolio Chart (replace with real if available)
-    const [portfolioHistory, setPortfolioHistory] = useState<{ time: string, value: number }[]>([]);
+    // --- SIMULATED PRICE ENGINE ---
+    const {
+        simulatedPortfolio,
+        simulatedTrades,
+        simulatedMarkets,
+        portfolioHistory,
+        priceFlashes
+    } = useSimulatedPrices(portfolio, trades, markets);
+
+    // Use simulated data as the display source
+    const displayPortfolio = simulatedPortfolio || portfolio;
+    const displayTrades = simulatedTrades.length > 0 ? simulatedTrades : trades;
+    const displayMarkets = simulatedMarkets.length > 0 ? simulatedMarkets : markets;
 
     // Mock History for Modal if trade has no history
     const mockTradeHistory = Array.from({ length: 20 }, (_, i) => ({
         timestamp: i.toString(),
         price: 0.4 + Math.random() * 0.2
     }));
+
+    // Track previous net value for flash animation
+    const prevNetValue = useRef(0);
+    const [netFlash, setNetFlash] = useState<"up" | "down" | null>(null);
+
+    useEffect(() => {
+        if (displayPortfolio) {
+            const val = displayPortfolio.totalValue;
+            if (Math.abs(val - prevNetValue.current) > 0.01 && prevNetValue.current > 0) {
+                setNetFlash(val > prevNetValue.current ? "up" : "down");
+                const timer = setTimeout(() => setNetFlash(null), 600);
+                prevNetValue.current = val;
+                return () => clearTimeout(timer);
+            }
+            prevNetValue.current = val;
+        }
+    }, [displayPortfolio?.totalValue]);
 
     useEffect(() => {
         // Init mock history
@@ -63,6 +92,7 @@ export default function Dashboard() {
                 try {
                     const msg = JSON.parse(event.data);
                     if (msg.type === "price_update") handlePriceUpdate(msg);
+                    if (msg.type === "market_price_update") handleMarketPriceUpdate(msg);
                 } catch (e) { }
             };
         } catch (e) { }
@@ -73,66 +103,12 @@ export default function Dashboard() {
         };
     }, []);
 
-    // Calculated Portfolio (Dynamic Net Liquidity)
-    const [calculatedPortfolio, setCalculatedPortfolio] = useState<Portfolio | null>(null);
+    // NOTE: calculatedPortfolio is now derived from displayPortfolio (simulation hook)
+    const calculatedPortfolio = displayPortfolio;
 
-    useEffect(() => {
-        if (portfolio) {
-            setCalculatedPortfolio(portfolio);
-        }
-    }, [portfolio]);
 
-    // Recalculate Net Liquidity whenever trades change
-    useEffect(() => {
-        if (!portfolio || !trades) return;
 
-        const openTrades = trades.filter(t => t.status === "open");
-        const openPositionValue = openTrades.reduce((sum, t) => sum + (t.shares * t.currentPrice), 0);
-        const totalValue = portfolio.cash + openPositionValue;
-
-        // Calculate Total PnL based on initial balance if available, or just use the current diff
-        // Assuming initialBalance is available in portfolio object
-        const totalPnl = totalValue - portfolio.initialBalance;
-        const pnlPercent = portfolio.initialBalance > 0 ? (totalPnl / portfolio.initialBalance) * 100 : 0;
-
-        setCalculatedPortfolio(prev => prev ? ({
-            ...prev,
-            positionValue: openPositionValue,
-            totalValue: totalValue,
-            totalPnl: totalPnl,
-            pnlPercent: pnlPercent,
-            openPositions: openTrades.length,
-            lastUpdated: new Date().toISOString()
-        }) : null);
-
-    }, [trades, portfolio?.cash, portfolio?.initialBalance]); // Recalculate when trades update
-
-    // Sync Portfolio History with Real Net Liquidity
-    useEffect(() => {
-        if (!calculatedPortfolio) return;
-
-        setPortfolioHistory(prev => {
-            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            const newValue = { time: now, value: calculatedPortfolio.totalValue };
-
-            // Initialize if empty with a baseline
-            if (prev.length === 0) {
-                const baseline = Array.from({ length: 10 }, (_, i) => ({
-                    time: `Pre-${i}`,
-                    value: calculatedPortfolio.initialBalance
-                }));
-                return [...baseline, newValue];
-            }
-
-            // Append new value
-            const newHistory = [...prev, newValue];
-            // Keep last 50 points
-            if (newHistory.length > 50) return newHistory.slice(newHistory.length - 50);
-            return newHistory;
-        });
-    }, [calculatedPortfolio?.totalValue]);
-
-    // Update Preview Modal when Markets poll updates
+    // Update Preview Modal when Markets poll updates (for discovery/preview trades with amount === 0)
     useEffect(() => {
         if (!selectedTrade || selectedTrade.amount > 0) return;
 
@@ -151,13 +127,28 @@ export default function Dashboard() {
         }
     }, [markets, selectedTrade]);
 
+    // Sync Modal with real-time WS updates for active positions (amount > 0)
+    useEffect(() => {
+        if (!selectedTrade || selectedTrade.amount === 0) return;
+
+        const updatedTrade = trades.find(t => t.id === selectedTrade.id);
+        if (updatedTrade && (
+            Math.abs(updatedTrade.currentPrice - selectedTrade.currentPrice) > 0.0001 ||
+            Math.abs(updatedTrade.pnl - selectedTrade.pnl) > 0.001
+        )) {
+            setSelectedTrade(prev => prev ? ({
+                ...prev,
+                currentPrice: updatedTrade.currentPrice,
+                pnl: updatedTrade.pnl,
+                pnlPercent: updatedTrade.pnlPercent,
+                priceHistory: updatedTrade.priceHistory,
+            }) : null);
+        }
+    }, [trades, selectedTrade]);
+
     function handlePriceUpdate(update: any) {
         setTrades(prev => prev.map(t => {
             if (t.id === update.tradeId) {
-                // Update trade details
-                // PnL = (Current Price - Entry Price) * Shares
-                // Wait, the backend might be sending PnL per unit or total?
-                // Let's stick to consistent logic: PnL = (Current - Entry) * Shares
                 const newPnl = (update.price - t.entryPrice) * t.shares;
                 const newPnlPercent = ((update.price - t.entryPrice) / t.entryPrice) * 100;
 
@@ -170,6 +161,51 @@ export default function Dashboard() {
             }
             return t;
         }));
+
+        // Also update selectedTrade directly for immediate modal refresh
+        setSelectedTrade(prev => {
+            if (!prev || prev.id !== update.tradeId || prev.amount === 0) return prev;
+            const newPnl = (update.price - prev.entryPrice) * prev.shares;
+            const newPnlPercent = ((update.price - prev.entryPrice) / prev.entryPrice) * 100;
+            return {
+                ...prev,
+                currentPrice: update.price,
+                pnl: newPnl,
+                pnlPercent: newPnlPercent,
+                priceHistory: [
+                    ...(prev.priceHistory || []),
+                    { timestamp: new Date().toISOString(), price: update.price }
+                ]
+            };
+        });
+    }
+
+    function handleMarketPriceUpdate(update: any) {
+        // Update markets state with real-time price
+        setMarkets(prev => prev.map(m => {
+            if (m.conditionId === update.conditionId) {
+                try {
+                    const prices = JSON.parse(m.outcomePrices || "[0.5, 0.5]");
+                    prices[0] = update.price; // Update Yes price
+                    prices[1] = 1 - update.price; // Update No price
+                    return { ...m, outcomePrices: JSON.stringify(prices) };
+                } catch { return m; }
+            }
+            return m;
+        }));
+
+        // Update selectedTrade if it's a discovery preview for this market
+        setSelectedTrade(prev => {
+            if (!prev || prev.amount > 0 || prev.id !== update.conditionId) return prev;
+            return {
+                ...prev,
+                currentPrice: update.price,
+                priceHistory: [
+                    ...(prev.priceHistory || []),
+                    { timestamp: new Date().toISOString(), price: update.price }
+                ]
+            };
+        });
     }
 
     async function fetchData() {
@@ -179,9 +215,21 @@ export default function Dashboard() {
                 fetch("/api/trades"),
                 fetch("/api/markets"),
             ]);
+
+            if (!pRes.ok || !tRes.ok || !mRes.ok) {
+                console.error("Fetch failed", pRes.status, tRes.status, mRes.status);
+                return;
+            }
+
             const pData = await pRes.json();
             const tData = await tRes.json();
             const mData = await mRes.json();
+
+            if (pData.error) {
+                console.error("Portfolio error", pData.error);
+                return;
+            }
+
             setPortfolio(pData);
             setTrades(tData.trades || []);
             setMarkets(mData.markets || []);
@@ -266,6 +314,7 @@ export default function Dashboard() {
         <div className="h-screen w-screen flex flex-col items-center justify-center bg-[#F0F0F0] font-mono">
             <div className="text-4xl font-bold mb-4">MONEY MACHINE</div>
             <div className="text-xl animate-pulse">INITIALIZING TERMINAL...</div>
+            <div className="mt-4 text-xs text-gray-400 animate-pulse">CONNECTING TO PRICE FEEDS...</div>
         </div>
     );
 
@@ -291,16 +340,18 @@ export default function Dashboard() {
                         </h1>
                         <div className="flex items-center gap-3 mt-3">
                             <span className="bg-black text-white px-3 py-1 font-mono text-sm font-bold">v3.1 :: GRID_OS</span>
-                            <span className="font-mono text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full border border-green-600 animate-pulse">● LIVE</span>
+                            <span className="font-mono text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full border border-green-600 live-indicator">● LIVE</span>
                         </div>
                     </div>
                     <div className="text-right mt-4 md:mt-0 font-mono text-sm">
                         <div className="opacity-60">NET LIQUIDITY VALUE</div>
-                        <div className={`text-4xl font-bold ${pnlPositive ? "text-[#00D166]" : "text-[#FF3333]"}`}>
-                            ${calculatedPortfolio.totalValue.toFixed(2)}
+                        <div className={`text-4xl font-bold ${pnlPositive ? "text-[#00D166]" : "text-[#FF3333]"} ${netFlash === "up" ? "price-flash-up" : netFlash === "down" ? "price-flash-down" : ""}`}>
+                            <span className="number-tick" key={Math.floor((calculatedPortfolio?.totalValue || 0) * 100)}>
+                                ${(calculatedPortfolio?.totalValue || 0).toFixed(2)}
+                            </span>
                         </div>
                         <div className={`inline-block px-2 py-0.5 mt-1 ${pnlPositive ? "bg-[#00D166] text-white" : "bg-[#FF3333] text-white"}`}>
-                            {pnlPositive ? "+" : ""}{calculatedPortfolio.pnlPercent.toFixed(2)}% TODAY
+                            {pnlPositive ? "+" : ""}{(calculatedPortfolio?.pnlPercent || 0).toFixed(2)}% TODAY
                         </div>
                     </div>
                 </header>
@@ -309,10 +360,11 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
 
                     {/* TOP LEFT: PORTFOLIO CHART (Span 3) */}
-                    <div className="lg:col-span-3 bg-white brutalist-border p-6 flex flex-col h-[400px]">
+                    <div className="lg:col-span-3 bg-white brutalist-border chart-active p-6 flex flex-col h-[400px]">
                         <div className="flex justify-between items-center mb-4">
                             <h2 className="text-2xl font-black bg-black text-white px-3 py-1 transform -skew-x-12 inline-block">PORTFOLIO PERFORMANCE</h2>
-                            <div className="flex gap-2 font-mono text-xs">
+                            <div className="flex gap-2 font-mono text-xs items-center">
+                                <span className="text-[10px] text-gray-400 mr-2">🔴 LIVE</span>
                                 <button className="px-2 py-1 bg-gray-200 hover:bg-black hover:text-white transition-colors">1H</button>
                                 <button className="px-2 py-1 bg-black text-white">1D</button>
                                 <button className="px-2 py-1 bg-gray-200 hover:bg-black hover:text-white transition-colors">1W</button>
@@ -323,8 +375,8 @@ export default function Dashboard() {
                                 <AreaChart data={portfolioHistory}>
                                     <defs>
                                         <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#00D166" stopOpacity={0.3} />
-                                            <stop offset="95%" stopColor="#00D166" stopOpacity={0} />
+                                            <stop offset="5%" stopColor={pnlPositive ? "#00D166" : "#FF3333"} stopOpacity={0.3} />
+                                            <stop offset="95%" stopColor={pnlPositive ? "#00D166" : "#FF3333"} stopOpacity={0} />
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E5E5" />
@@ -332,10 +384,10 @@ export default function Dashboard() {
                                     <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10, fontFamily: 'monospace' }} axisLine={false} tickLine={false} orientation="right" />
                                     <Tooltip
                                         contentStyle={{ backgroundColor: '#000', border: '1px solid #FF4D00', color: '#fff', fontSize: '12px', fontFamily: 'monospace' }}
-                                        itemStyle={{ color: '#00D166' }}
+                                        itemStyle={{ color: pnlPositive ? '#00D166' : '#FF3333' }}
                                         formatter={(value: any) => [`$${(value || 0).toFixed(2)}`, "Value"]}
                                     />
-                                    <Area type="monotone" dataKey="value" stroke="#00D166" fillOpacity={1} fill="url(#colorValue)" strokeWidth={3} />
+                                    <Area type="monotone" dataKey="value" stroke={pnlPositive ? "#00D166" : "#FF3333"} fillOpacity={1} fill="url(#colorValue)" strokeWidth={3} dot={false} isAnimationActive={true} animationDuration={300} />
                                 </AreaChart>
                             </ResponsiveContainer>
                         </div>
@@ -343,12 +395,12 @@ export default function Dashboard() {
 
                     {/* TOP RIGHT: QUICKS STATS (Span 1) */}
                     <div className="lg:col-span-1 grid grid-rows-2 gap-6 h-[400px]">
-                        <StatCard label="Available Cash" value={`$${calculatedPortfolio.cash.toFixed(2)}`} subValue="READY TO DEPLOY" trend="neutral" />
+                        <StatCard label="Available Cash" value={`$${(calculatedPortfolio?.cash || 0).toFixed(2)}`} subValue="READY TO DEPLOY" trend="neutral" />
                         <StatCard
                             label="Win Rate"
-                            value={`${calculatedPortfolio.totalTrades > 0 ? Math.round((calculatedPortfolio.wins / calculatedPortfolio.totalTrades) * 100) : 0}%`}
-                            subValue={`${calculatedPortfolio.wins}W - ${calculatedPortfolio.losses}L`}
-                            trend={calculatedPortfolio.wins > calculatedPortfolio.losses ? "up" : "down"}
+                            value={`${(calculatedPortfolio?.totalTrades || 0) > 0 ? Math.round(((calculatedPortfolio?.wins || 0) / (calculatedPortfolio?.totalTrades || 1)) * 100) : 0}%`}
+                            subValue={`${calculatedPortfolio?.wins || 0}W - ${calculatedPortfolio?.losses || 0}L`}
+                            trend={(calculatedPortfolio?.wins || 0) > (calculatedPortfolio?.losses || 0) ? "up" : "down"}
                         />
                     </div>
 
@@ -359,7 +411,7 @@ export default function Dashboard() {
                             <Link href="/discovery" className="font-mono text-sm border-b-2 border-black hover:bg-black hover:text-white transition-colors pb-1">VIEW ALL DISCOVERIES &gt;</Link>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                            {markets.slice(0, 6).map(m => (
+                            {displayMarkets.slice(0, 6).map(m => (
                                 <MarketCard
                                     key={m.conditionId}
                                     market={m}
@@ -367,6 +419,7 @@ export default function Dashboard() {
                                     onInvest={investMarket}
                                     onClick={handleMarketClick}
                                     researchingId={researchingId}
+                                    flash={priceFlashes[m.conditionId] || null}
                                 />
                             ))}
                         </div>
@@ -437,10 +490,10 @@ export default function Dashboard() {
                                     </tr>
                                 </thead>
                                 <tbody className="font-mono text-sm divide-y divide-gray-200">
-                                    {trades.filter(t => filter === "all" || t.status === filter).map(t => (
+                                    {displayTrades.filter(t => filter === "all" || t.status === filter).map(t => (
                                         <tr
                                             key={t.id}
-                                            className="hover:bg-[#F9F9F9] transition-colors group cursor-pointer"
+                                            className={`hover:bg-[#F9F9F9] transition-colors group cursor-pointer ${priceFlashes[t.id] === "up" ? "row-flash-up" : priceFlashes[t.id] === "down" ? "row-flash-down" : ""}`}
                                             onClick={() => setSelectedTrade(t)}
                                         >
                                             <td className="p-4 font-bold max-w-[300px] truncate group-hover:whitespace-normal group-hover:overflow-visible group-hover:z-50 leading-tight">
@@ -453,24 +506,32 @@ export default function Dashboard() {
                                             </td>
                                             <td className="p-4 text-right">${t.amount.toFixed(0)}</td>
                                             <td className="p-4 text-right">{(t.entryPrice * 100).toFixed(1)}¢</td>
-                                            <td className="p-4 text-right font-bold">{(t.currentPrice * 100).toFixed(1)}¢</td>
+                                            <td className={`p-4 text-right font-bold ${priceFlashes[t.id] === "up" ? "text-[#00D166]" : priceFlashes[t.id] === "down" ? "text-[#FF3333]" : ""}`}>
+                                                <span className="number-tick" key={Math.floor(t.currentPrice * 1000)}>
+                                                    {(t.currentPrice * 100).toFixed(1)}¢
+                                                </span>
+                                            </td>
                                             <td className="p-4">
                                                 <div className="h-12 w-full">
                                                     <ResponsiveContainer width="100%" height="100%">
-                                                        <LineChart data={t.priceHistory && t.priceHistory.length > 0 ? t.priceHistory : [{ price: t.entryPrice }, { price: t.currentPrice }]}>
+                                                        <LineChart data={t.priceHistory && t.priceHistory.length > 0 ? t.priceHistory.slice(-20) : [{ price: t.entryPrice }, { price: t.currentPrice }]}>
                                                             <Line
-                                                                type="step"
+                                                                type="monotone"
                                                                 dataKey="price"
                                                                 stroke={t.pnl >= 0 ? "#00D166" : "#FF3333"}
                                                                 strokeWidth={2}
                                                                 dot={false}
+                                                                isAnimationActive={true}
+                                                                animationDuration={300}
                                                             />
                                                         </LineChart>
                                                     </ResponsiveContainer>
                                                 </div>
                                             </td>
                                             <td className={`p-4 text-right font-bold text-lg ${t.pnl >= 0 ? "text-[#00D166]" : "text-[#FF3333]"}`}>
-                                                {t.pnl >= 0 ? "+" : ""}{t.pnl.toFixed(2)}
+                                                <span className="number-tick" key={Math.floor(t.pnl * 100)}>
+                                                    {t.pnl >= 0 ? "+" : ""}{t.pnl.toFixed(2)}
+                                                </span>
                                             </td>
                                             <td className="p-4 text-center">
                                                 <span className={`text-[10px] uppercase border px-1 ${t.status === 'open' ? 'border-blue-500 text-blue-500' : 'border-gray-500 text-gray-500'}`}>
@@ -479,7 +540,7 @@ export default function Dashboard() {
                                             </td>
                                         </tr>
                                     ))}
-                                    {trades.length === 0 && (
+                                    {displayTrades.length === 0 && (
                                         <tr><td colSpan={8} className="p-8 text-center text-gray-400">NO TRADES RECORDED</td></tr>
                                     )}
                                 </tbody>

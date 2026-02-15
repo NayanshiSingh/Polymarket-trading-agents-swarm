@@ -106,3 +106,149 @@ h6 {
   background: var(--color-orange);
   border: 2px solid var(--color-black);
 }
+
+/* ==============================
+   PRICE MOTION ANIMATIONS
+   ============================== */
+
+/* Flash green on price up */
+@keyframes flash-green {
+  0% {
+    background-color: transparent;
+  }
+
+  20% {
+    background-color: rgba(0, 209, 102, 0.25);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Flash red on price down */
+@keyframes flash-red {
+  0% {
+    background-color: transparent;
+  }
+
+  20% {
+    background-color: rgba(255, 51, 51, 0.25);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+.price-flash-up {
+  animation: flash-green 0.6s ease-out;
+}
+
+.price-flash-down {
+  animation: flash-red 0.6s ease-out;
+}
+
+/* Smooth number transitions */
+.value-animate {
+  transition: color 0.3s ease, transform 0.15s ease;
+}
+
+.value-animate.tick-up {
+  color: var(--color-green) !important;
+}
+
+.value-animate.tick-down {
+  color: var(--color-red) !important;
+}
+
+/* Probability bar smooth width transition */
+.prob-bar {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle glow pulse for live indicator */
+@keyframes live-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(0, 209, 102, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 12px rgba(0, 209, 102, 0.8);
+  }
+}
+
+.live-indicator {
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+/* Chart container subtle border pulse */
+@keyframes chart-pulse {
+
+  0%,
+  100% {
+    border-color: var(--color-black);
+  }
+
+  50% {
+    border-color: var(--color-orange);
+  }
+}
+
+.chart-active {
+  animation: chart-pulse 4s ease-in-out infinite;
+}
+
+/* Counting number animation */
+@keyframes count-tick {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-2px);
+  }
+
+  75% {
+    transform: translateY(1px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.number-tick {
+  animation: count-tick 0.3s ease-out;
+  display: inline-block;
+}
+
+/* Table row flash */
+.row-flash-up {
+  animation: flash-green 0.8s ease-out;
+}
+
+.row-flash-down {
+  animation: flash-red 0.8s ease-out;
+}
+
+/* Card shimmer on update */
+@keyframes card-shimmer {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 0, 0);
+  }
+
+  30% {
+    box-shadow: 0 0 8px 2px rgba(255, 77, 0, 0.3);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 0, 0);
+  }
+}
+
+.card-updated {
+  animation: card-shimmer 0.8s ease-out;
+}

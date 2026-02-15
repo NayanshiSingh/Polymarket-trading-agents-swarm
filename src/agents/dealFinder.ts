@@ -60,13 +60,20 @@ export async function discoverAndResearch(config: BotConfig): Promise<DealFinder
         return emptyResult("market-scan");
     }
 
-    // Store all markets in DB
+    // Update existing markets in DB to keep prices fresh
     const db = loadDb(config);
+    let updatedCount = 0;
     for (const m of allMarkets) {
-        upsertMarket(db, m, "market-scan");
+        const existing = db.markets.find(em => em.conditionId === m.conditionId);
+        if (existing) {
+            upsertMarket(db, m, "market-scan");
+            updatedCount++;
+        }
     }
-    saveDb(db);
-    console.log(`  💾 Stored/updated ${allMarkets.length} markets in DB`);
+    if (updatedCount > 0) {
+        saveDb(db);
+        console.log(`  💾 Updated prices for ${updatedCount} existing markets in DB`);
+    }
 
     // --- Step 2: Quality Filter ---
     console.log("\n🔬 [2/4] Filtering for quality markets...");
@@ -146,7 +153,7 @@ export async function discoverAndResearch(config: BotConfig): Promise<DealFinder
 
     const { filtered: informationDriven, notes } = await filterInformationDriven(candidates, config);
 
-    // Update DB with information-driven status
+    // Update DB with information-driven status for existing markets
     for (const deal of informationDriven) {
         const note = notes.get(deal.market.conditionId) || null;
         const dbMarket = db.markets.find((m) => m.conditionId === deal.market.conditionId);
@@ -168,6 +175,21 @@ export async function discoverAndResearch(config: BotConfig): Promise<DealFinder
     console.log("═".repeat(60));
 
     const scoredDeals = await researchDeals(informationDriven, config);
+
+    // PART 3: PERSIST BEST BETS
+    // ============================
+    console.log("\n💾 [3/4] Saving best bets to Discovery Feed...");
+    for (const deal of scoredDeals) {
+        upsertMarket(db, deal.market, "market-scan");
+        // Update with research result and LLM status
+        const dbMarket = db.markets.find((m) => m.conditionId === deal.market.conditionId);
+        if (dbMarket) {
+            dbMarket.isInformationDriven = true;
+            dbMarket.researchResult = deal.researchResult || null;
+            dbMarket.informationNote = deal.llmReasoning;
+        }
+    }
+    saveDb(db);
 
     // Print results
     printResults(scoredDeals);
@@ -217,11 +239,19 @@ export async function discoverFromTradersAndResearch(config: BotConfig): Promise
         };
     }
 
-    // Store trader markets in DB
+    // Update existing trader markets in DB
+    let updatedTraderCount = 0;
     for (const analysis of traderResult.markets) {
-        upsertMarket(db, analysis.market, "top-trader");
+        const existing = db.markets.find(em => em.conditionId === analysis.market.conditionId);
+        if (existing) {
+            upsertMarket(db, analysis.market, "top-trader");
+            updatedTraderCount++;
+        }
     }
-    saveDb(db);
+    if (updatedTraderCount > 0) {
+        saveDb(db);
+        console.log(`  💾 Updated prices for ${updatedTraderCount} existing trader markets in DB`);
+    }
 
     // LLM filter for information-driven deals
     console.log("\n🤖 Filtering top-trader deals for information-driven markets...");
@@ -238,6 +268,19 @@ export async function discoverFromTradersAndResearch(config: BotConfig): Promise
     console.log("═".repeat(60));
 
     const scoredDeals = await researchDeals(informationDriven, config);
+
+    // Save top trader deals to DB
+    console.log("\n💾 Saving vetted trader deals to Discovery Feed...");
+    for (const deal of scoredDeals) {
+        upsertMarket(db, deal.market, "top-trader");
+        const dbMarket = db.markets.find((m) => m.conditionId === deal.market.conditionId);
+        if (dbMarket) {
+            dbMarket.isInformationDriven = true;
+            dbMarket.researchResult = deal.researchResult || null;
+            dbMarket.informationNote = deal.llmReasoning;
+        }
+    }
+    saveDb(db);
 
     printResults(scoredDeals);
 
